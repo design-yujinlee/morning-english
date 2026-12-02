@@ -1,4 +1,4 @@
-const CACHE='morning-english-v1.7';
+const CACHE='morning-english-v1.9';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.png','./icon512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES.map(f=>new Request(new URL(f,self.location.href),{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('morning-english-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
